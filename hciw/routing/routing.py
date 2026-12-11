@@ -521,6 +521,16 @@ class Cycle(NodeRouting):
         self.cycle = cycle
         self.generator = itertools.cycle(self.cycle)
 
+    def __deepcopy__(self, memo):
+        """Return a copy with its own iterator over the cycle.
+
+        ``itertools.cycle`` objects cannot be deep-copied on Python 3.14 and
+        later, so the iterator is rebuilt instead of copied.
+        """
+        clone = type(self)(list(self.cycle))
+        memo[id(self)] = clone
+        return clone
+
     def error_check_at_initialise(self):
         """Check the cycle is a subset of the network's nodes.
 
