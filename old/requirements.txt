@@ -35,5 +35,5 @@ tomli==2.0.1
 tqdm==4.66.1
 twine==4.0.2
 tzdata==2023.3
-urllib3==2.1.0
+urllib3==2.8.0
 zipp==3.17.0
