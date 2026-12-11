@@ -32,3 +32,7 @@ Additional utilities for using the Ciw Python package in healthcare.
 
 5 directories, 21 files
 ```
+
+This directory is a frozen snapshot of release 0.0.14, kept for reference.
+Its lockfiles were removed so that security alerts and Dependabot updates stay
+focused on the maintained code at the repository root.
