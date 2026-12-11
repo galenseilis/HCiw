@@ -1,3 +1,4 @@
+import copy
 import unittest
 from collections import Counter
 
@@ -378,3 +379,13 @@ class TestRouting(unittest.TestCase):
         Q = hciw.Simulation(N)
         R1 = hciw.routing.Cycle(cycle=[1, 2, 7])
         self.assertRaises(ValueError, R1.initialise, Q, 1)
+
+    def test_cycle_routing_can_be_deep_copied(self):
+        # itertools.cycle is not deep-copyable on Python 3.14, so the router
+        # rebuilds its iterator instead.
+        router = hciw.routing.Cycle(cycle=[1, 2])
+        clone = copy.deepcopy(router)
+        self.assertEqual(next(router.generator), 1)
+        self.assertEqual(next(clone.generator), 1)
+        self.assertEqual(next(router.generator), 2)
+        self.assertEqual(next(clone.generator), 2)

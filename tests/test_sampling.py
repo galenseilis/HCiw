@@ -1,3 +1,4 @@
+import copy
 import math
 import os
 import statistics as st
@@ -2369,3 +2370,13 @@ class TestSampling(unittest.TestCase):
             hciw.seed(0)
             D, n, places = params
             compare_theoretical_to_observed(D=D, n=n, places=places, self=self)
+
+    def test_sequential_can_be_deep_copied(self):
+        # itertools.cycle is not deep-copyable on Python 3.14, so the
+        # distribution rebuilds its iterator instead.
+        dist = hciw.dists.Sequential([1.0, 2.0])
+        clone = copy.deepcopy(dist)
+        self.assertEqual(dist.sample(), 1.0)
+        self.assertEqual(clone.sample(), 1.0)
+        self.assertEqual(dist.sample(), 2.0)
+        self.assertEqual(clone.sample(), 2.0)

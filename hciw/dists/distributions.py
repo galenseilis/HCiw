@@ -1052,6 +1052,21 @@ class Sequential(Distribution):
         self.sequence = sequence
         self.generator = cycle(self.sequence)
 
+    def __deepcopy__(self, memo):
+        """Return a copy with its own iterator over the sequence.
+
+        ``itertools.cycle`` objects cannot be deep-copied on Python 3.14 and
+        later, so the iterator is rebuilt instead of copied. Attributes are
+        copied generically so subclasses keep their own state.
+        """
+        clone = type(self).__new__(type(self))
+        memo[id(self)] = clone
+        for key, value in self.__dict__.items():
+            if key != "generator":
+                setattr(clone, key, copy.deepcopy(value, memo))
+        clone.generator = cycle(clone.sequence)
+        return clone
+
     def __repr__(self):
         """Return a string representation of the Sequential distribution."""
         if len(self.sequence) <= 3:  # noqa: PLR2004 - display cutoff, not a domain value
