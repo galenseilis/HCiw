@@ -32,7 +32,7 @@ rich==13.7.0
 SecretStorage==3.3.3
 six==1.16.0
 tomli==2.0.1
-tqdm==4.66.1
+tqdm==4.66.3
 twine==4.0.2
 tzdata==2023.3
 urllib3==2.1.0
